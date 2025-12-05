@@ -1,0 +1,31 @@
+﻿#  UPDATES APPLIED
+
+## 1. Fixed DNS Analyzer Bug
+- **Issue**: DNS query IDs in hex format (0x3276) caused parsing error
+- **Fix**: Added hex detection and conversion
+- **Result**: DNS packets now parse correctly
+
+## 2. Switched from OpenAI to Groq
+- **Reason**: Groq is FREE, 18x faster, and no credit card needed
+- **Changes**:
+  - Replaced langchain-openai with langchain-groq
+  - Updated AIEngine to use ChatGroq
+  - Default model: llama-3.3-70b-versatile
+  - Updated all config files
+
+## 3. Files Modified
+- src/analyzers/dns_analyzer.py (bug fix)
+- src/ai/ai_engine.py (Groq integration)
+- src/analyzer.py (API key parameter)
+- src/api/app.py (API key parameter)
+- pyproject.toml (dependencies)
+- .env.example (Groq config)
+
+## 4. New Documentation
+- GROQ_SETUP.md (complete setup guide)
+
+## Next Steps:
+1. Get FREE Groq API key: https://console.groq.com/
+2. Add to .env: GROQ_API_KEY=gsk_your_key
+3. Run: python main.py analyze sample.pcap
+4. Enjoy FREE AI analysis! 
